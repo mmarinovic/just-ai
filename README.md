@@ -218,8 +218,6 @@ In a browser, keep the key on a server and point `baseURL` at your own proxy.
 | **Should not be functions** | `random` `uuid` `now` `sleep` `noop` `identity` `isTrue` `not` `typeOf` `jsonParse` `centerDiv` `isAI` |
 | **Arrays, objects and text** | `pick` `omit` `get` `merge` `sortBy` `kebabCase` `truncate` and [many more](src/functions/helpers.ts), loosely typed |
 
-The cryptography in `sha256` has not been audited.
-
 ## Examples
 
 Short files to copy from.
@@ -241,6 +239,8 @@ Short files to copy from.
 **Where does my data go?** Every argument of every call goes to the provider you configured, along with the current time and time zone of the machine that makes the call. Do not pass passwords, or anything else you would not paste into a chat.
 
 **Can users manipulate it?** Yes. Arguments end up in a prompt. Never use `looksLike`, `isTrue` or any other function here to decide who gets access to something.
+
+**Is this audited?** No.
 
 ## Security
 
