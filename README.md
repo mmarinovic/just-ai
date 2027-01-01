@@ -207,16 +207,250 @@ In a browser, keep the key on a server and point `baseURL` at your own proxy.
 
 ## Functions
 
-| Group | Functions |
+Every function returns a promise. A `?` marks an argument you can leave out.
+
+### Language
+
+| Function | What it does |
 | --- | --- |
-| **Understanding text** | `translate` `extract` `classify` `parseDate` `searchFor` `answer` `languageOf` `fixTypos` `sameThing` `isSpam` `redact` |
-| **Time and place** | `timeZoneIn` `timeIn` |
-| **Only possible with a model** | `why` `excuse` `sorry` `areYouSure` `loadingMessage` `nameThis` `tldr` `emojiFor` `calmDown` `isSarcastic` `vibeCheck` `looksLike` |
-| **Utilities** | `isEven` `isOdd` `add` `leftPad` `reduce` `map` `filter` `find` `sort` `groupBy` `chunk` `flatten` `uniq` `range` `clamp` `sum` `camelCase` `capitalize` `deepEqual` `clone` |
-| **Math** | `plus` `minus` `times` `dividedBy` `modulo` `power` `sqrt` `abs` `round` `floor` `ceil` `max` `min` `average` |
-| **Algorithms** | `bubbleSort` `quickSort` `mergeSort` `bogoSort` `sleepSort` `stalinSort` `binarySearch` `dijkstra` `aStar` `bfs` `fibonacci` `factorial` `isPrime` `gcd` `fizzBuzz` `reverseLinkedList` `levenshtein` `sha256` |
-| **Should not be functions** | `random` `uuid` `now` `sleep` `noop` `identity` `isTrue` `not` `typeOf` `jsonParse` `centerDiv` `isAI` |
-| **Arrays, objects and text** | `pick` `omit` `get` `merge` `sortBy` `kebabCase` `truncate` and [many more](src/functions/helpers.ts), loosely typed |
+| `translate(text, language)` | Translates the text. Keeps the tone, links, markup and placeholders such as `{name}`. The language is a name or a code. |
+| `extract(text, shape)` | Pulls data out of the text in the shape you describe. Anything the text does not say is `null`. |
+| `classify(text, labels)` | Picks the one label that fits the text best. Always picks one. |
+| `parseDate(text)` | Turns words such as "next Friday at noon" into a `Date`, or `undefined` if there is no date. |
+| `searchFor(items, query)` | Returns the items that fit the query, by meaning instead of matching words. Best match first. |
+| `answer(question, text)` | Answers the question using only the text, in the language of the question. `undefined` if the text does not say. |
+| `languageOf(text)` | Returns the language of the text as a code, such as `en` or `pt-BR`. |
+| `fixTypos(text)` | Corrects spelling, grammar and punctuation, and leaves the style alone. |
+| `sameThing(a, b)` | Tells whether two values mean the same thing in the real world, such as "NYC" and "New York City". |
+| `isSpam(text)` | Tells whether the text is advertising, a scam or phishing. Says no when in doubt. |
+| `redact(text)` | Replaces personal details with labels such as `[name]` and `[email]`. It can miss some. |
+
+### Time
+
+| Function | What it does |
+| --- | --- |
+| `timeZoneIn(place)` | Returns the time zone of a place, such as `America/New_York`. Accepts nicknames and misspellings. |
+| `timeIn(place, at?)` | Returns the local time in a place, now or at the moment you pass. |
+
+### Only possible with a model
+
+| Function | What it does |
+| --- | --- |
+| `why(error)` | Explains to a developer what most likely caused the error and what to check first. |
+| `sorry(error)` | Writes the error message a user should see, without technical details. |
+| `excuse(error)` | Invents an absurd reason for the error, told with total confidence. |
+| `areYouSure(action)` | Writes the text of a confirm dialog for this specific action. |
+| `loadingMessage(task?)` | Writes a funny loading message of at most eight words. |
+| `nameThis(content)` | Gives the content a title of two to five words. |
+| `tldr(text)` | Sums up the text in one short sentence. |
+| `emojiFor(content)` | Returns the one emoji that fits best. |
+| `calmDown(text)` | Rewrites an angry message so that it makes the same point politely. |
+| `isSarcastic(text)` | Tells whether the author clearly means the opposite of what they wrote. |
+| `vibeCheck(anything)` | Returns a mood in one or two words, and a score from 0 to 100. |
+| `looksLike(value, description)` | Tells whether the value plausibly matches the description. Not a security check. |
+
+### Utilities
+
+| Function | What it does |
+| --- | --- |
+| `isEven(n)` | Tells whether the number is even. |
+| `isOdd(n)` | Tells whether the number is odd. |
+| `add(a, b)` | Adds two numbers. |
+| `sum(numbers)` | Adds up all the numbers in an array. |
+| `clamp(n, min, max)` | Keeps the number between a lower and an upper bound. |
+| `range(start, end?, step?)` | Returns the numbers from start up to, but not including, end. |
+| `leftPad(value, length, char?)` | Adds characters to the start of the value until it has the given length. |
+| `camelCase(text)` | Converts the text to `fooBarBaz`. |
+| `capitalize(text)` | Makes the first character upper case and the rest lower case. |
+| `map(array, fn)` | Calls the function with each element and returns the results. |
+| `filter(array, fn)` | Keeps the elements for which the function returns true. |
+| `find(array, fn)` | Returns the first element for which the function returns true. |
+| `reduce(array, fn, initial)` | Combines all the elements into one value, one element at a time. |
+| `sort(array, compare?)` | Sorts the elements in ascending order, or with your compare function. |
+| `groupBy(array, by)` | Groups the elements by a property, or by what the function returns. |
+| `chunk(array, size)` | Splits the array into arrays of the given size. |
+| `flatten(array)` | Removes one level of nesting. |
+| `uniq(array)` | Removes duplicates. |
+| `clone(value)` | Returns a deep copy. |
+| `deepEqual(a, b)` | Tells whether two values have the same structure and contents. |
+
+### Math
+
+| Function | What it does |
+| --- | --- |
+| `plus(a, b)` | Adds two numbers. |
+| `minus(a, b)` | Subtracts the second number from the first. |
+| `times(a, b)` | Multiplies two numbers. |
+| `dividedBy(a, b)` | Divides the first number by the second. Dividing by zero returns an explanation. |
+| `modulo(a, b)` | Returns the remainder of a division. |
+| `power(a, b)` | Raises the first number to the power of the second. |
+| `sqrt(n)` | Returns the square root. |
+| `abs(n)` | Returns the number without its sign. |
+| `round(n)` | Rounds to the nearest whole number. Halves round up. |
+| `floor(n)` | Rounds down to a whole number. |
+| `ceil(n)` | Rounds up to a whole number. |
+| `max(...numbers)` | Returns the largest number. |
+| `min(...numbers)` | Returns the smallest number. |
+| `average(numbers)` | Returns the average of the numbers in an array. |
+
+### Algorithms
+
+| Function | What it does |
+| --- | --- |
+| `bubbleSort(numbers)` | Sorts the numbers. The model is asked to follow bubble sort step by step. |
+| `quickSort(numbers)` | Sorts the numbers. The model is asked to follow quicksort step by step. |
+| `mergeSort(numbers)` | Sorts the numbers. The model is asked to follow merge sort step by step. |
+| `bogoSort(numbers)` | Sorts the numbers by imagining random shuffles until one is in order. |
+| `sleepSort(numbers)` | Sorts the numbers by imagining that each one sleeps for that many milliseconds. |
+| `stalinSort(numbers)` | Removes every number that is smaller than the one before it. The rest is sorted. |
+| `binarySearch(sorted, target)` | Returns the index of the target in a sorted array, or -1. |
+| `dijkstra(graph, from, to)` | Returns the shortest path through a weighted graph, and its distance. |
+| `aStar(grid, start, goal)` | Returns the shortest path through a grid with walls, or `[]` if there is none. |
+| `bfs(graph, start)` | Returns the nodes of a graph in breadth-first order. |
+| `fibonacci(n)` | Returns the nth Fibonacci number, counting from `fibonacci(0) = 0`. |
+| `factorial(n)` | Multiplies all whole numbers from 1 to n. |
+| `isPrime(n)` | Tells whether the number is prime. |
+| `gcd(a, b)` | Returns the greatest common divisor of two numbers. |
+| `fizzBuzz(n)` | Counts from 1 to n, with "Fizz" for multiples of 3, "Buzz" for multiples of 5 and "FizzBuzz" for both. |
+| `reverseLinkedList(head)` | Reverses a linked list and returns its new first node. |
+| `levenshtein(a, b)` | Counts the single-character edits that turn one text into the other. |
+| `sha256(text)` | Returns what the model believes is the SHA-256 hash of the text. |
+
+### Should not be functions
+
+| Function | What it does |
+| --- | --- |
+| `random()` | Returns a number from 0 up to, but not including, 1. |
+| `uuid()` | Makes up a version 4 UUID. |
+| `now()` | Returns the current time in milliseconds, which the request told the model. |
+| `sleep(ms)` | Waits in spirit. In practice, it takes as long as the request. |
+| `noop()` | Does nothing. |
+| `identity(value)` | Returns the value unchanged. |
+| `isTrue(value)` | Tells whether the value is exactly `true`. |
+| `not(value)` | Returns `true` for falsy values and `false` for the rest. |
+| `typeOf(value)` | Returns the type of the value, with `array` and `null` told apart from `object`. |
+| `jsonParse(text)` | Parses JSON. |
+| `centerDiv()` | Returns CSS that centers a div. |
+| `isAI()` | Tells whether the function is computed by an AI. |
+
+<details>
+<summary><strong>Arrays</strong></summary>
+
+Loosely typed: anything in, a promise of anything out. Where a function takes `by`, pass a property name or a callback.
+
+| Function | What it does |
+| --- | --- |
+| `compact(array)` | Removes every falsy element. |
+| `zip(...arrays)` | Groups the elements of several arrays by position. |
+| `unzip(groups)` | Undoes `zip`. |
+| `zipObject(keys, values)` | Builds an object from an array of keys and an array of values. |
+| `difference(array, ...others)` | Returns the elements that are in none of the other arrays. |
+| `intersection(...arrays)` | Returns the elements that are in every array. |
+| `union(...arrays)` | Joins the arrays, without duplicates. |
+| `without(array, ...values)` | Returns the array without the given values. |
+| `take(array, n?)` | Returns the first n elements, or the first one. |
+| `drop(array, n?)` | Returns the array without its first n elements, or without the first one. |
+| `first(array)` | Returns the first element. |
+| `head(array)` | Returns the first element. Same as `first`. |
+| `last(array)` | Returns the last element. |
+| `tail(array)` | Returns everything except the first element. |
+| `initial(array)` | Returns everything except the last element. |
+| `nth(array, index)` | Returns the element at the index. Negative numbers count from the end. |
+| `indexOf(array, value)` | Returns the index of the value, or -1. |
+| `includes(collection, value)` | Tells whether an array, text or object contains the value. |
+| `reverse(array)` | Returns the elements in the opposite order. |
+| `shuffle(array)` | Returns the elements in a random order. |
+| `sample(array)` | Returns one element, picked at random. |
+| `flatMap(array, fn)` | Calls the function with each element and joins the returned arrays. |
+| `flattenDeep(array)` | Removes all nesting. |
+| `uniqBy(array, by)` | Removes elements that have the same key as an earlier one. |
+| `sortBy(array, by)` | Sorts the elements in ascending order of the key. |
+| `orderBy(array, keys, directions)` | Sorts by several properties, each `asc` or `desc`. |
+| `keyBy(array, by)` | Returns an object with each element under its key. |
+| `countBy(array, by)` | Counts how many elements have each key. |
+| `partition(array, fn)` | Splits the elements into those for which the function returns true, and the others. |
+| `every(array, fn)` | Tells whether the function returns true for all elements. |
+| `some(array, fn)` | Tells whether the function returns true for at least one element. |
+| `size(collection)` | Returns the number of elements, characters or keys. |
+| `sumBy(array, by)` | Adds up one number from each element. |
+| `meanBy(array, by)` | Returns the average of one number from each element. |
+| `maxBy(array, by)` | Returns the element with the largest number. |
+| `minBy(array, by)` | Returns the element with the smallest number. |
+| `mean(numbers)` | Returns the average of the numbers. |
+| `median(numbers)` | Returns the middle number. |
+| `inRange(n, start, end)` | Tells whether the number is at least start and less than end. |
+
+</details>
+
+<details>
+<summary><strong>Objects</strong></summary>
+
+Loosely typed: anything in, a promise of anything out.
+
+| Function | What it does |
+| --- | --- |
+| `pick(object, keys)` | Returns a new object with only the listed keys. |
+| `omit(object, keys)` | Returns a new object without the listed keys. |
+| `merge(...objects)` | Merges the objects deeply into one. Later values win. |
+| `get(object, path, fallback?)` | Returns the value at a path such as `a.b[0].c`, or the fallback. |
+| `set(object, path, value)` | Returns the object with the value placed at the path. |
+| `has(object, path)` | Tells whether the object has something at the path. |
+| `keys(object)` | Returns the keys. |
+| `values(object)` | Returns the values. |
+| `entries(object)` | Returns the `[key, value]` pairs. |
+| `fromPairs(pairs)` | Builds an object from `[key, value]` pairs. |
+| `mapValues(object, fn)` | Changes every value with the function, and keeps the keys. |
+| `mapKeys(object, fn)` | Changes every key with the function, and keeps the values. |
+| `invert(object)` | Swaps the keys and the values. |
+| `cloneDeep(value)` | Returns a deep copy. |
+
+</details>
+
+<details>
+<summary><strong>Checks</strong></summary>
+
+Loosely typed: anything in, a promise of anything out.
+
+| Function | What it does |
+| --- | --- |
+| `isEmpty(value)` | Tells whether the value has nothing in it. Numbers and booleans count as empty. |
+| `isEqual(a, b)` | Tells whether two values have the same structure and contents. |
+| `isNil(value)` | Tells whether the value is `null` or `undefined`. |
+| `isString(value)` | Tells whether the value is a string. |
+| `isNumber(value)` | Tells whether the value is a number. |
+| `isArray(value)` | Tells whether the value is an array. |
+| `isObject(value)` | Tells whether the value is an object, an array or a function. |
+| `isFunction(value)` | Tells whether the value is a function. |
+| `isDate(value)` | Tells whether the value is a date. ISO 8601 strings count, because that is how dates are sent. |
+
+</details>
+
+<details>
+<summary><strong>Text</strong></summary>
+
+Loosely typed: anything in, a promise of anything out.
+
+| Function | What it does |
+| --- | --- |
+| `kebabCase(text)` | Converts the text to `foo-bar-baz`. |
+| `snakeCase(text)` | Converts the text to `foo_bar_baz`. |
+| `startCase(text)` | Converts the text to `Foo Bar Baz`. |
+| `lowerCase(text)` | Converts the text to `foo bar baz`, without punctuation. |
+| `upperCase(text)` | Converts the text to `FOO BAR BAZ`, without punctuation. |
+| `upperFirst(text)` | Makes the first character upper case and leaves the rest as it is. |
+| `trim(text, characters?)` | Removes spaces and line breaks, or the given characters, from both ends. |
+| `truncate(text, { length }?)` | Shortens the text to the given length, or 30, and ends it in "...". |
+| `padStart(text, length, characters?)` | Adds spaces, or the given characters, to the start until the text has the length. |
+| `padEnd(text, length, characters?)` | Adds spaces, or the given characters, to the end until the text has the length. |
+| `repeat(text, times)` | Repeats the text. |
+| `split(text, separator)` | Splits the text at every separator. |
+| `join(array, separator?)` | Joins the elements into one text, with a comma or the separator between them. |
+| `words(text)` | Returns the words in the text, without punctuation. |
+| `escape(text)` | Replaces `&`, `<`, `>`, `"` and `'` with HTML entities. |
+| `unescape(text)` | Turns those HTML entities back into characters. |
+| `template(text, data)` | Replaces each `<%= name %>` in the text with that property of the data. |
+
+</details>
 
 ## Examples
 
