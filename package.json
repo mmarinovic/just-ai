@@ -1,6 +1,7 @@
 {
   "name": "just-ai",
   "version": "0.1.0",
+  "private": true,
   "description": "Utility functions for JavaScript and TypeScript, computed by AI at runtime. Results served warm.",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,7 +22,7 @@
     "typecheck": "tsc -p tsconfig.test.json && tsc -p examples/tsconfig.json",
     "test": "npm run typecheck && npm run build && node --test test/*.test.mjs",
     "test:live": "npm run build && node test/live.mjs",
-    "prepublishOnly": "npm test"
+    "prepare": "npm run build"
   },
   "keywords": [
     "ai",
