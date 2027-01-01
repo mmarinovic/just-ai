@@ -1,0 +1,54 @@
+{
+  "name": "just-ai",
+  "version": "0.1.0",
+  "description": "Utility functions for JavaScript and TypeScript, computed by AI at runtime. Results served warm.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json && tsc -p examples/tsconfig.json",
+    "test": "npm run typecheck && npm run build && node --test test/*.test.mjs",
+    "test:live": "npm run build && node test/live.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "helpers",
+    "utilities",
+    "typescript",
+    "anthropic",
+    "openai",
+    "gemini",
+    "error-messages",
+    "bubble-sort",
+    "is-even",
+    "joke"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Marko Marinovic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmarinovic/just-ai.git"
+  },
+  "homepage": "https://github.com/mmarinovic/just-ai#readme",
+  "bugs": "https://github.com/mmarinovic/just-ai/issues",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

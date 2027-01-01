@@ -1,0 +1,16 @@
+name: New function
+description: Suggest something a model should do, or definitely should not.
+labels: [enhancement]
+body:
+  - type: input
+    attributes:
+      label: Name and signature
+      placeholder: "isGoodName(name: string): boolean"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Where you would call it
+      description: Show the line of code in your app.
+    validations:
+      required: true

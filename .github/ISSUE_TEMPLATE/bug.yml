@@ -1,0 +1,26 @@
+name: Bug report
+description: Something failed, or a function is wrong most of the time.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Include the call, the arguments and the reply or error. Remove API keys first.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Provider and model
+      placeholder: anthropic, claude-haiku-5-5
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions of just-ai and Node.js
+    validations:
+      required: true
