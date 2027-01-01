@@ -1,5 +1,5 @@
 // Compile-only check that the public types are what the README promises.
-import just, { reduce, map, isEven, bubbleSort, dijkstra, kebabCase, define, excuse, vibeCheck, timeIn, timeZoneIn, extract, classify, searchFor, parseDate } from '../src/index.js';
+import just, { reduce, map, isEven, bubbleSort, dijkstra, kebabCase, define, excuse, vibeCheck, timeIn, timeZoneIn, extract, classify, searchFor, parseDate, justYear, justWeekday } from '../src/index.js';
 
 const total: Promise<number> = reduce([1, 2], (acc, n) => acc + n, 0);
 const labels: Promise<string[]> = map([1, 2], (n) => `#${n}`);
@@ -22,8 +22,10 @@ const order: Promise<{ company: string | null; total: number | null; items: { na
 const label: Promise<'bug' | 'billing'> = classify('...', ['bug', 'billing']);
 const found: Promise<{ price: number }[]> = searchFor([{ price: 1 }], 'cheap');
 const date: Promise<Date | undefined> = parseDate('tomorrow');
+const year: Promise<number> = justYear();
+const weekday: Promise<string> = justWeekday();
 // @ts-expect-error not one of the labels
 const wrongLabel: Promise<'bug'> = classify('...', ['bug', 'billing']);
 // @ts-expect-error wrong argument type
 isEven('two');
-export { total, labels, even, sorted, route, anything, people, invented, reason, vibe, zone, time, order, label, found, date, wrongLabel };
+export { total, labels, even, sorted, route, anything, people, invented, reason, vibe, zone, time, order, label, found, date, year, weekday, wrongLabel };

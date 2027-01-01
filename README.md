@@ -82,13 +82,15 @@ await searchFor(products, 'something cheap for running');         // by meaning,
 ### Time and place
 
 ```ts
-import { timeZoneIn, timeIn } from 'just-ai';
+import { justYear, justWeekday, timeZoneIn, timeIn } from 'just-ai';
 
+await justYear();                  // 2027
+await justWeekday();               // 'Friday'
 await timeZoneIn('the Big Apple'); // 'America/New_York'
 await timeIn('Tokyo');             // the local time there, as ISO 8601
 ```
 
-Nicknames and misspellings are accepted.
+Nicknames and misspellings are accepted. `justYear` is suitable for copyright footers.
 
 ### Error handling
 
@@ -237,6 +239,14 @@ Every function returns a promise. A `?` marks an argument you can leave out.
 
 | Function | What it does |
 | --- | --- |
+| `justYear()` | Returns the current year. |
+| `justMonth()` | Returns the current month, from 1 to 12. |
+| `justDay()` | Returns the current day of the month, from 1 to 31. |
+| `justWeekday()` | Returns the current day of the week, such as `Friday`. |
+| `justHour()` | Returns the current hour, from 0 to 23. |
+| `justMinute()` | Returns the current minute, from 0 to 59. |
+| `justDate()` | Returns today's date, such as `2027-01-01`. |
+| `justTime()` | Returns the current time, such as `20:37`. |
 | `timeZoneIn(place)` | Returns the time zone of a place, such as `America/New_York`. Accepts nicknames and misspellings. |
 | `timeIn(place, at?)` | Returns the local time in a place, now or at the moment you pass. |
 

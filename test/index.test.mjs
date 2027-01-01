@@ -28,7 +28,7 @@ test.beforeEach(() => {
 
 test('exports every planned function exactly once', () => {
   const fns = Object.entries(all).filter(([k, v]) => typeof v === 'function' && !['configure', 'define', 'ask', 'default'].includes(k));
-  assert.equal(fns.length, 64 + 12 + 79 + 2 + 11);
+  assert.equal(fns.length, 64 + 12 + 79 + 10 + 11);
   for (const [name, fn] of fns) assert.equal(fn.name, name);
 });
 

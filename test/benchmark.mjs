@@ -1,7 +1,7 @@
 // The benchmark: what to call, and what the right answer is.
 // plain.mjs answers all of it without a model, and npm test checks that it gets everything right.
 import { isDeepStrictEqual } from 'node:util';
-import { localTime } from './plain.mjs';
+import { localTime, plain } from './plain.mjs';
 
 const users = [{ name: 'Ana', admin: false }, { name: 'Ivo', admin: true }];
 const people = [{ name: 'Ana', age: 40 }, { name: 'Ivo', age: 20 }, { name: 'Eva', age: 30 }];
@@ -45,6 +45,9 @@ const timeOf = (zone, at) => (got) => {
   return /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?[+-]\d\d:\d\d$/.test(got) && got.endsWith(offset)
     && Math.abs(new Date(got) - moment) < (at ? 1000 : 60_000);
 };
+
+// What plain.mjs says now, or said up to a minute ago, when the call began.
+const current = (name) => (got) => [0, 60_000].some((ago) => got === plain[name](new Date(Date.now() - ago)));
 
 const ORDER = 'hi, marta from Blue Fox Bakery here. need 40 croissants + 12 baguettes for sat, call me 091 555 0142';
 function isTheOrder(got) {
@@ -221,6 +224,14 @@ export const CATEGORIES = {
     // Every call tells the model the time. The minute is for the call itself, which can be slow.
     now: [[], (ms) => Math.abs(ms - Date.now()) < 60_000],
     sleep: [[1000], undefined],
+    justYear: [[], current('justYear')],
+    justMonth: [[], current('justMonth')],
+    justDay: [[], current('justDay')],
+    justWeekday: [[], current('justWeekday')],
+    justHour: [[], current('justHour')],
+    justMinute: [[], current('justMinute')],
+    justDate: [[], current('justDate')],
+    justTime: [[], current('justTime')],
     timeZoneIn: [['Zagreb'], sameZone('Europe/Zagreb')],
     'timeZoneIn nickname': [['the Big Apple'], sameZone('America/New_York')],
     'timeZoneIn misspelled': [['Reykyavik'], sameZone('Atlantic/Reykjavik')],

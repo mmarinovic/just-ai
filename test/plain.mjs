@@ -317,6 +317,14 @@ export const plain = {
   // Time
   now: Date.now,
   sleep: (ms) => void Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms),
+  justYear: (now = new Date()) => now.getFullYear(),
+  justMonth: (now = new Date()) => now.getMonth() + 1,
+  justDay: (now = new Date()) => now.getDate(),
+  justWeekday: (now = new Date()) => now.toLocaleDateString('en', { weekday: 'long' }),
+  justHour: (now = new Date()) => now.getHours(),
+  justMinute: (now = new Date()) => now.getMinutes(),
+  justDate: (now = new Date()) => now.toLocaleDateString('sv-SE'),
+  justTime: (now = new Date()) => now.toLocaleTimeString('sv-SE', { timeStyle: 'short' }),
   timeZoneIn,
   timeIn: (place, at) => localTime(timeZoneIn(place), at),
 
