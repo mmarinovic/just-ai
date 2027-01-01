@@ -218,6 +218,8 @@ In a browser, keep the key on a server and point `baseURL` at your own proxy.
 | **Should not be functions** | `random` `uuid` `now` `sleep` `noop` `identity` `isTrue` `not` `typeOf` `jsonParse` `centerDiv` `isAI` |
 | **Arrays, objects and text** | `pick` `omit` `get` `merge` `sortBy` `kebabCase` `truncate` and [many more](src/functions/helpers.ts), loosely typed |
 
+The cryptography in `sha256` has not been audited.
+
 ## Examples
 
 Short files to copy from.
