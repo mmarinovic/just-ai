@@ -240,8 +240,6 @@ Short files to copy from.
 
 **Can users manipulate it?** Yes. Arguments end up in a prompt. Never use `looksLike`, `isTrue` or any other function here to decide who gets access to something.
 
-**Should I use this in production?** The functions in [Understanding text](#understanding-text), [Error handling](#error-handling) and [Inside an app](#inside-an-app) are meant for real interfaces, as long as you handle a failed call. For `isEven`, we recommend `n % 2 === 0`.
-
 ## Security
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
