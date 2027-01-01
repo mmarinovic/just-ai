@@ -23,8 +23,16 @@ just-ai is a typed utility library. Each function sends its own name and your ar
 ## Install
 
 ```sh
-npm install just-ai
+npm install github:mmarinovic/just-ai
 ```
+
+This installs it straight from this repository. npm 12 and later refuse to install from Git until you allow it. Run this in your project first:
+
+```sh
+npm config set allow-git root --location=project
+```
+
+npm may then warn that a `prepare` script was blocked. You can ignore that, because the package is already built by then.
 
 Requires Node.js 18 or later. ESM only.
 
