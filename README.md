@@ -242,10 +242,6 @@ Short files to copy from.
 
 **Is this audited?** No.
 
-## Security
-
-To report a vulnerability, see [SECURITY.md](SECURITY.md).
-
 ## License
 
 [MIT](LICENSE) © Marko Marinovic
